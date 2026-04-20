@@ -1,0 +1,27 @@
+@model List<Product>
+@{
+    Layout = "_Layout";
+}
+
+<h2>📦 Danh sách sản phẩm</h2>
+
+<a href="/Product/LowStock" class="btn btn-warning mb-2">⚠️ Cảnh báo hết hàng</a>
+<a href="/Product/ExportExcel" class="btn btn-success mb-2">📥 Xuất Excel</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Tên</th>
+        <th>Số lượng</th>
+        <th>Ngưỡng</th>
+    </tr>
+
+@foreach(var p in Model)
+{
+    <tr class="@(p.Quantity <= p.MinQuantity ? "table-danger" : "")">
+        <td>@p.Name</td>
+        <td>@p.Quantity</td>
+        <td>@p.MinQuantity</td>
+    </tr>
+}
+</table>
+

@@ -1,0 +1,26 @@
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center">Đăng nhập</h2>
+
+    <form method="post" class="col-md-4 offset-md-4">
+        <div class="mb-3">
+            <label>Username (chỉ số)</label>
+            <input name="Username" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Password (chỉ chữ)</label>
+            <input name="Password" type="password" class="form-control" />
+        </div>
+
+        <button class="btn btn-primary w-100">Login</button>
+
+        <div class="text-danger mt-2">
+            @ViewBag.Error
+        </div>
+    </form>
+</div>
+

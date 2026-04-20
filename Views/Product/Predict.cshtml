@@ -1,0 +1,17 @@
+@{
+    Layout = "_Layout";
+}
+@model dynamic
+
+
+<h2> AI dự đoán</h2>
+
+@foreach(var p in Model)
+{
+    <div>
+        @p.Name - còn @p.Current → hết sau @p.DaysLeft ngày → nhập @p.SuggestImport
+    </div>
+<a href="/Product/ExportExcel" class="btn btn-success">Xuất Excel</a>
+<tr class="@(p.Quantity <= p.MinQuantity ? "table-danger" : "")">
+}
+

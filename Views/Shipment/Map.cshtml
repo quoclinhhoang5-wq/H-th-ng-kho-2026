@@ -1,0 +1,40 @@
+@model List<Shipment>
+@{
+    Layout = "_Layout";
+}
+<h2> Tracking</h2>
+
+<div id="map" style="height:500px;"></div>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+
+<script>
+    function initMap() {
+        var center = { lat: 16.05, lng: 108.20 };
+
+        var map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 6,
+            center: center
+        });
+
+        var data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
+
+        data.forEach(function(item) {
+            new google.maps.Marker({
+                position: { lat: item.lat, lng: item.lng },
+                map: map,
+                title: item.status
+            });
+        });
+    }
+
+
+
+
+    initMap();
+</script>
+<script>
+setInterval(() => {
+    location.reload();
+}, 5000);
+</script>

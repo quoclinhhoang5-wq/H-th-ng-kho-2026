@@ -1,0 +1,24 @@
+@{
+    Layout = "_Layout";
+}
+
+<h2>Dashboard</h2>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card p-3 bg-primary text-white">
+            Tổng sản phẩm: @ViewBag.TotalProduct
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 bg-success text-white">
+            Tổng tồn kho: @ViewBag.TotalStock
+        </div>
+    </div>
+</div>
+
+<h3 class="mt-4"> AI gợi ý nhập hàng</h3>
+@foreach(var p in ViewBag.AI)
+{
+    <div>@p.Name → nhập thêm @p.Suggest</div>
+}
+

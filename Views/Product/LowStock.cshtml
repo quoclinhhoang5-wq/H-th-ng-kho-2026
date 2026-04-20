@@ -1,0 +1,14 @@
+@model List<Product>
+@{
+    Layout = "_Layout";
+}
+
+<h2 class="text-danger">⚠️ Sản phẩm sắp hết</h2>
+
+@foreach(var p in Model)
+{
+    <div class="alert alert-warning">
+        @p.Name - còn @p.Quantity
+    </div>
+}
+
